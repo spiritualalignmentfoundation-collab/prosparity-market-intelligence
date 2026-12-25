@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1220">
+  <title>Prosparity Market Intelligence</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#">
+        <span class="brand-mark">P</span>
+        <span><strong>PROSPARITY</strong><small>MARKET INTELLIGENCE</small></span>
+      </a>
+      <div class="side-label">WORKSPACE</div>
+      <nav>
+        <a class="nav-link active" href="#overview">▦ <span>Market overview</span></a>
+        <a class="nav-link" href="#probability">◉ <span>Probability engine</span></a>
+        <a class="nav-link" href="#options">⌁ <span>Options intelligence</span></a>
+        <a class="nav-link" href="#drivers">⌁ <span>Market drivers</span></a>
+        <a class="nav-link" href="#warnings">⚑ <span>Early warnings</span></a>
+        <a class="nav-link" href="#records">▤ <span>Prediction records</span></a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="data-card"><span class="pulse"></span><div><b>DEMO MODE</b><small>No live feed connected</small></div></div>
+        <small class="side-foot">Independent analytics platform<br>Build 0.1.0 · Preview</small>
+      </div>
+    </aside>
+
+    <main class="main" id="overview">
+      <header class="topbar">
+        <div><div class="eyebrow">INDIAN EQUITY MARKETS</div><h1>Market intelligence</h1></div>
+        <div class="top-actions"><span class="market-status"><i></i> Market data: Demo</span><button class="icon-button" title="Settings">⚙</button></div>
+      </header>
+
+      <section class="toolbar">
+        <div class="segmented" id="marketTabs" role="group" aria-label="Choose market">
+          <button class="selected" data-market="NIFTY 50">NIFTY 50</button>
+          <button data-market="BANKNIFTY">BANKNIFTY</button>
+          <button data-market="SENSEX">SENSEX</button>
+        </div>
+        <div class="timeframes" id="timeframes" role="group" aria-label="Choose prediction horizon">
+          <button data-time="15m" class="selected">15 MIN</button><button data-time="30m">30 MIN</button><button data-time="60m">60 MIN</button><button data-time="daily">DAILY</button>
+        </div>
+      </section>
+
+      <section class="notice" role="note">
+        <span>ⓘ</span><div><b>Illustrative preview data</b><p>Figures and signals on this page are simulated UI examples, not live prices, forecasts or trading recommendations. Connect a permitted data source and validate the model before use.</p></div>
+      </section>
+
+      <section class="market-strip">
+        <div><span class="muted-label">SELECTED MARKET</span><h2 id="marketName">NIFTY 50</h2><small id="marketSub">NSE · Index analytics</small></div>
+        <div class="price-block"><span class="muted-label">DEMO REFERENCE LEVEL</span><strong id="price">--</strong><span class="neutral" id="change">Not connected</span></div>
+        <div class="market-meta"><span class="muted-label">HORIZON</span><b id="horizonLabel">15 minutes</b><span class="muted-label second">MODEL STATUS</span><b class="yellow">Awaiting data connection</b></div>
+      </section>
+
+      <section class="section-head" id="probability"><div><div class="eyebrow">DIRECTIONAL OUTLOOK</div><h2>Probability engine</h2></div><span class="tag">DEMO DISPLAY</span></section>
+      <section class="prob-grid">
+        <article class="prob-card up"><div class="card-top"><span>UP FIRST</span><span class="dot green"></span></div><strong id="upPct">--%</strong><p>Upper threshold reached first</p><div class="bar"><i id="upBar"></i></div></article>
+        <article class="prob-card down"><div class="card-top"><span>DOWN FIRST</span><span class="dot red"></span></div><strong id="downPct">--%</strong><p>Lower threshold reached first</p><div class="bar"><i id="downBar"></i></div></article>
+        <article class="prob-card quiet"><div class="card-top"><span>QUIET</span><span class="dot grey"></span></div><strong id="quietPct">--%</strong><p>Neither threshold reached</p><div class="bar"><i id="quietBar"></i></div></article>
+        <article class="prob-card big"><div class="card-top"><span>BIG MOVE</span><span class="dot gold"></span></div><strong id="bigPct">--%</strong><p>Large-move scenario estimate</p><div class="bar"><i id="bigBar"></i></div></article>
+      </section>
+
+      <section class="two-col">
+        <article class="panel range-panel">
+          <div class="panel-head"><div><div class="eyebrow">PRICE DISTRIBUTION</div><h3>Expected range</h3></div><span class="tag">ILLUSTRATIVE</span></div>
+          <div class="range-numbers"><div><small>LOWER BOUND</small><b id="lowRange">--</b></div><div class="range-mid"><small>REFERENCE</small><b id="midRange">--</b></div><div><small>UPPER BOUND</small><b id="highRange">--</b></div></div>
+          <div class="range-track"><span class="range-fill"></span><i class="range-marker"></i></div>
+          <div class="range-caption"><span>Lower scenario</span><span>Higher scenario</span></div>
+          <div class="mini-stats"><div><small>EXPECTED MOVE</small><b id="expectedMove">--</b></div><div><small>MARKET ENERGY</small><b id="energy">Not calculated</b></div><div><small>VOLATILITY</small><b id="volatility">Not connected</b></div></div>
+        </article>
+        <article class="panel chart-panel">
+          <div class="panel-head"><div><div class="eyebrow">INTRADAY CONTEXT</div><h3>Illustrative price path</h3></div><span class="tag">SAMPLE</span></div>
+          <div class="chart-legend"><span><i class="legend-line"></i>Sample path</span><span><i class="legend-dash"></i>Reference</span></div>
+          <canvas id="priceChart" height="170" aria-label="Illustrative sample price path"></canvas>
+          <div class="chart-foot">Sample-only visual. No exchange prices are displayed.</div>
+        </article>
+      </section>
+
+      <section class="section-head" id="options"><div><div class="eyebrow">DERIVATIVES CONTEXT</div><h2>Options intelligence</h2></div><span class="tag">DATA NOT CONNECTED</span></section>
+      <section class="metric-grid">
+        <article class="metric panel"><small>PUT-CALL RATIO</small><b>—</b><span>Requires permitted option-chain data</span></article>
+        <article class="metric panel"><small>CALL OI WALL</small><b>—</b><span>Largest call open-interest zone</span></article>
+        <article class="metric panel"><small>PUT OI WALL</small><b>—</b><span>Largest put open-interest zone</span></article>
+        <article class="metric panel"><small>MAX PAIN</small><b>—</b><span>Requires complete option chain</span></article>
+        <article class="metric panel"><small>ATM STRADDLE</small><b>—</b><span>Call + put premium</span></article>
+        <article class="metric panel"><small>GAMMA FLIP</small><b>—</b><span>Estimate only, if inputs support it</span></article>
+      </section>
+
+      <section class="two-col lower-grid">
+        <article class="panel" id="drivers"><div class="panel-head"><div><div class="eyebrow">MODEL EXPLANATION</div><h3>Market drivers</h3></div></div>
+          <div class="driver-row"><span>Price momentum</span><b class="muted">Waiting for data</b></div>
+          <div class="driver-row"><span>Realised volatility</span><b class="muted">Waiting for data</b></div>
+          <div class="driver-row"><span>Options positioning</span><b class="muted">Waiting for data</b></div>
+          <div class="driver-row"><span>Time-of-day effect</span><b class="muted">Waiting for data</b></div>
+          <div class="driver-row"><span>Relative strength</span><b class="muted">Waiting for data</b></div>
+        </article>
+        <article class="panel" id="warnings"><div class="panel-head"><div><div class="eyebrow">EVENT MONITOR</div><h3>Early warnings</h3></div><span class="tag">INACTIVE</span></div>
+          <div class="empty-state"><span>⚑</span><b>No alerts generated</b><p>Alerts will activate after a validated data feed and event rules are connected.</p></div>
+        </article>
+      </section>
+
+      <section class="panel records" id="records"><div class="panel-head"><div><div class="eyebrow">MODEL VALIDATION</div><h3>Prediction records</h3></div><span class="tag">NO TRACK RECORD YET</span></div>
+        <div class="record-grid"><div><small>READINGS LOGGED</small><b>0</b></div><div><small>VALIDATED ACCURACY</small><b>—</b></div><div><small>15-MIN OUTCOMES</small><b>0</b></div><div><small>30/60-MIN OUTCOMES</small><b>0</b></div></div>
+        <p class="footnote">We will not display a success rate until predictions have been timestamped, outcomes resolved and the sample size is adequate. Backtests and live forward tests will be reported separately.</p>
+      </section>
+      <footer><span>PROSPARITY MARKET INTELLIGENCE</span><span>Independent analytics · Not investment advice</span></footer>
+    </main>
+  </div>
+  <script src="/app.js"></script>
+</body>
+</html>
